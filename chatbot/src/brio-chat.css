@@ -1,0 +1,158 @@
+/* BRIO site chat. Colors and fonts follow the Elementor global kit. */
+#brio-chat {
+  --bc-navy: #003B5C;
+  --bc-blue: #00AAED;
+  --bc-teal: #00C6A7;
+  --bc-ink: #1A1A1A;
+  --bc-muted: #596A80;
+  --bc-line: #E0E0E0;
+  --bc-soft: #F9FAFB;
+  --bc-white: #FFFFFF;
+  font-family: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--bc-ink);
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 99990;
+}
+#brio-chat *, #brio-chat *::before, #brio-chat *::after { box-sizing: border-box; }
+
+#brio-chat .bc-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bc-navy);
+  color: var(--bc-white);
+  font: 600 15px/1 "Manrope", "Work Sans", system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 59, 92, .28);
+  transition: transform .15s ease, background .15s ease;
+}
+#brio-chat .bc-launcher:hover { background: #00507c; transform: translateY(-1px); }
+#brio-chat .bc-launcher:focus-visible,
+#brio-chat button:focus-visible,
+#brio-chat textarea:focus-visible,
+#brio-chat a:focus-visible { outline: 3px solid var(--bc-teal); outline-offset: 2px; }
+#brio-chat .bc-launcher svg { width: 20px; height: 20px; flex: none; }
+#brio-chat.bc-open .bc-launcher { display: none; }
+
+#brio-chat .bc-panel {
+  display: none;
+  flex-direction: column;
+  width: 380px;
+  height: min(600px, calc(100vh - 48px));
+  background: var(--bc-white);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .22);
+  overflow: hidden;
+}
+#brio-chat.bc-open .bc-panel { display: flex; }
+
+#brio-chat .bc-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 16px 20px;
+  background: var(--bc-navy);
+  color: var(--bc-white);
+  border-bottom: 3px solid var(--bc-teal);
+}
+#brio-chat .bc-title { margin: 0; font: 700 17px/1.2 "Manrope", system-ui, sans-serif; color: var(--bc-white); }
+#brio-chat .bc-sub { margin: 2px 0 0; font-size: 13px; opacity: .8; }
+#brio-chat .bc-close {
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--bc-white);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+#brio-chat .bc-close:hover { background: rgba(255, 255, 255, .12); }
+#brio-chat .bc-close svg { width: 18px; height: 18px; }
+
+#brio-chat .bc-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 16px 8px;
+  background: var(--bc-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#brio-chat .bc-msg { max-width: 88%; padding: 10px 14px; border-radius: 14px; word-wrap: break-word; }
+#brio-chat .bc-msg p { margin: 0 0 8px; }
+#brio-chat .bc-msg p:last-child, #brio-chat .bc-msg ul:last-child { margin-bottom: 0; }
+#brio-chat .bc-msg ul { margin: 0 0 8px; padding-left: 20px; }
+#brio-chat .bc-msg li { margin: 2px 0; }
+#brio-chat .bc-bot { align-self: flex-start; background: var(--bc-white); border: 1px solid var(--bc-line); border-bottom-left-radius: 4px; }
+#brio-chat .bc-bot a { color: #00739f; text-decoration: underline; }
+#brio-chat .bc-user { align-self: flex-end; background: var(--bc-navy); color: var(--bc-white); border-bottom-right-radius: 4px; white-space: pre-wrap; }
+#brio-chat .bc-error { border-color: #FF6B6B; }
+
+#brio-chat .bc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+#brio-chat .bc-chip {
+  padding: 8px 12px;
+  border: 1px solid var(--bc-blue);
+  border-radius: 999px;
+  background: var(--bc-white);
+  color: var(--bc-navy);
+  font: 500 14px/1.2 "Work Sans", system-ui, sans-serif;
+  cursor: pointer;
+}
+#brio-chat .bc-chip:hover { background: #e6f7fd; }
+
+#brio-chat .bc-typing { display: inline-flex; gap: 4px; padding: 14px; }
+#brio-chat .bc-typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--bc-muted); animation: bc-blink 1.2s infinite ease-in-out; }
+#brio-chat .bc-typing span:nth-child(2) { animation-delay: .15s; }
+#brio-chat .bc-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes bc-blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+#brio-chat .bc-form { display: flex; align-items: flex-end; gap: 8px; padding: 12px; border-top: 1px solid var(--bc-line); background: var(--bc-white); }
+#brio-chat .bc-input {
+  flex: 1;
+  min-height: 44px;
+  max-height: 120px;
+  padding: 11px 12px;
+  border: 1px solid var(--bc-line);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--bc-ink);
+  resize: none;
+  background: var(--bc-white);
+}
+#brio-chat .bc-input:focus { border-color: var(--bc-blue); outline: none; }
+#brio-chat .bc-send {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--bc-blue);
+  color: var(--bc-white);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+#brio-chat .bc-send:hover { background: #0096d1; }
+#brio-chat .bc-send:disabled { background: var(--bc-line); cursor: default; }
+#brio-chat .bc-send svg { width: 18px; height: 18px; }
+#brio-chat .bc-note { margin: 0; padding: 0 12px 10px; background: var(--bc-white); font-size: 12px; color: var(--bc-muted); }
+#brio-chat .bc-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+@media (max-width: 520px) {
+  #brio-chat { right: 16px; bottom: 16px; }
+  #brio-chat.bc-open { inset: 0; }
+  #brio-chat .bc-panel { width: 100%; height: 100%; border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #brio-chat .bc-launcher, #brio-chat .bc-typing span { transition: none; animation: none; }
+}
