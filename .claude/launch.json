@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "chat-preview", "runtimeExecutable": "node", "runtimeArgs": ["chatbot/preview/server.mjs"], "port": 5179 }
+  ]
+}
